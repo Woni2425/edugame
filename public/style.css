@@ -166,19 +166,3 @@ body.screen{font-size:1.45vw;height:100vh;overflow:hidden;display:flex;flex-dire
 .screen .pd.p3 .bar{height:11vh}
 .screen .pd.p1{animation:up .6s .6s ease both}.screen .pd.p2{animation:up .6s .3s ease both}.screen .pd.p3{animation:up .6s ease both}
 .screen #vDone .rankCard{padding:1.6em 1.8em}
-/* ---- 스크린 진행 모드 ---- */
-.screen .gear{position:fixed;right:1em;bottom:1em;width:2.6em;height:2.6em;padding:0;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:1em;opacity:.25;transition:opacity .2s}
-.screen .gear:hover,.screen.awake .gear{opacity:1}
-.screen .ctlLogin{position:fixed;inset:0;background:rgba(25,31,40,.35);display:grid;place-items:center;z-index:20;backdrop-filter:blur(4px)}
-.screen .ctlLogin form{width:24em;padding:1.8em;display:flex;flex-direction:column;gap:.7em}
-.screen .ctlLogin b{font-size:1.4em}
-.screen .ctlLogin p{color:var(--sub)}
-.screen .ctlLogin .row2{display:flex;gap:.5em}.screen .ctlLogin .row2 button{flex:1}
-.screen .ctlBar{position:fixed;left:50%;bottom:1em;transform:translate(-50%,0);display:flex;align-items:center;gap:.5em;background:rgba(255,255,255,.96);padding:.5em .6em .5em 1.1em;border-radius:999px;box-shadow:0 10px 40px rgba(0,27,55,.18);z-index:10;font-size:.9em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translate(-50%,10px)}
-.screen.ctl.awake .ctlBar{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-.screen:not(.ctl) .ctlBar{display:none}
-.screen .ctlBar button{padding:.6em 1.1em;border-radius:999px;font-size:1em;white-space:nowrap}
-.screen .ctlBar .st{font-weight:700;color:var(--blue);margin-right:.4em;white-space:nowrap}
-.screen .ctlBar .keys{color:var(--muted);font-size:.8em;margin:0 .6em;white-space:nowrap}
-.screen .toast{position:fixed;left:50%;top:1.2em;transform:translate(-50%,-20px);background:#191f28;color:#fff;padding:.7em 1.3em;border-radius:999px;font-weight:600;opacity:0;transition:all .25s;z-index:30;pointer-events:none}
-.screen .toast.show{opacity:1;transform:translate(-50%,0)}

@@ -1,0 +1,28 @@
+{
+  "name": "edugame",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Woni2425/edugame.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Woni2425/edugame/issues"
+  },
+  "homepage": "https://github.com/Woni2425/edugame#readme",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "firebase": "^13.4.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.38.1"
+  }
+}

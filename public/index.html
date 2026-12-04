@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>타자 빨리쓰기</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="phone">
+<div class="bar"><span id="course"></span><span class="tag">타자 빨리쓰기</span></div>
+<main>
+  <section class="view" id="vJoin" hidden>
+    <h1>타자 빨리쓰기</h1>
+    <p class="sub">본인 이름을 입력하고 입장해 주세요.</p>
+    <form id="joinForm" autocomplete="off">
+      <input id="nameInput" maxlength="10" placeholder="이름" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <button id="joinBtn" class="primary">입장하기</button>
+      <p class="msg bad" id="joinMsg"></p>
+    </form>
+  </section>
+
+  <section class="view" id="vWait" hidden>
+    <div class="card"><span class="label">입장 완료</span><h1><span class="myname"></span>님</h1>
+    <p>강사님이 시작하면 이 화면에 문장이 나옵니다.<br>잠시 기다려 주세요.</p></div>
+    <p class="tip">※ 이 화면을 닫지 말고 켜 두세요.<br>※ 같은 이름이 있으면 이름 뒤에 (2), (3)이 붙습니다.</p>
+  </section>
+
+  <section class="view" id="vCount" hidden>
+    <span class="label">문제 <span id="qNo2"></span></span>
+    <div class="countdown" id="count">3</div>
+    <p style="text-align:center">곧 문장이 나옵니다!</p>
+  </section>
+
+  <section class="view" id="vPlay" hidden>
+    <span class="label">문제 <span id="qNo"></span></span>
+    <div class="sentence" id="sentence"></div>
+    <form id="playForm" autocomplete="off">
+      <input id="answer" name="tg-answer-x" type="text" placeholder="여기에 똑같이 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" inputmode="text" data-lpignore="true" data-form-type="other">
+      <button id="submitBtn" class="primary">제출</button>
+      <p class="msg" id="playMsg"></p>
+    </form>
+    <p class="tip">띄어쓰기까지 똑같아야 정답입니다. 틀리면 고쳐서 다시 제출하세요.</p>
+  </section>
+
+  <section class="view" id="vResult" hidden>
+    <div class="result" id="resultBox"></div>
+    <p class="tip" style="text-align:center">다음 문제를 기다려 주세요.</p>
+  </section>
+
+  <section class="view" id="vDone" hidden>
+    <span class="label">최종 결과</span>
+    <h1><span class="myname"></span>님</h1>
+    <div class="result" id="doneMine"></div>
+    <p class="tip" style="text-align:center">강의장 화면에서 전체 순위를 확인하세요.</p>
+  </section>
+</main>
+<script type="module" src="/js/player.js"></script>
+</body>
+</html>

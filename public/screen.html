@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>강의장 스크린 - 타자 빨리쓰기</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="screen">
+<div class="bar"><span class="course"></span><span>타자 빨리쓰기 · 접속 <b class="count">0</b>명</span></div>
+
+<section class="view" id="vLobby">
+  <div class="qr"></div>
+  <div>
+    <div class="bigTitle">타자 빨리쓰기</div>
+    <div style="font-size:1.5em">휴대폰 카메라로 QR을 찍고 이름을 입력해 주세요.</div>
+    <div class="joinUrl"></div>
+    <div class="people">지금 접속 <span class="count">0</span>명</div>
+    <div id="names"></div>
+  </div>
+</section>
+
+<section class="view" id="vPlay" hidden>
+  <div>
+    <span class="qNo" id="qNo"></span>
+    <div class="sentence" id="sentence"></div>
+    <div class="winner" id="winner"></div>
+    <ul id="history"></ul>
+  </div>
+  <div class="side">
+    <h2>누적 순위</h2>
+    <table><tbody id="rank"></tbody></table>
+    <div class="mini"><div class="qr"></div><div>늦게 오신 분도<br>QR로 입장하세요</div></div>
+  </div>
+</section>
+
+<section class="view" id="vDone" hidden>
+  <div class="bigTitle">최종 순위</div>
+  <table><thead><tr><th>순위</th><th>이름</th><th>1등 횟수</th><th>기록 합계</th></tr></thead><tbody id="finalRank"></tbody></table>
+</section>
+
+<script type="module" src="/js/screen.js"></script>
+</body>
+</html>

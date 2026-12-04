@@ -1,0 +1,84 @@
+*{box-sizing:border-box;border-radius:0!important;margin:0}
+:root{--ink:#111;--bg:#f4f4f0;--accent:#0047ff;--good:#0a8a3a;--bad:#d11a1a;--line:3px solid var(--ink)}
+html,body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{background:var(--ink);color:#fff;border:var(--line);padding:.6em 1em;font-weight:800;cursor:pointer}
+button:disabled{opacity:.5}
+button.ghost{background:#fff;color:var(--ink)}
+button.warn{background:var(--bad);border-color:var(--bad)}
+button.primary{background:var(--accent);border-color:var(--accent)}
+input{border:var(--line);background:#fff;padding:.5em .6em;width:100%;outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+[hidden]{display:none!important}
+.bar{background:var(--ink);color:#fff;padding:.5em 1em;font-weight:700;display:flex;justify-content:space-between;gap:1em}
+.bar .tag{background:#fff;color:var(--ink);padding:0 .5em}
+.msg{min-height:1.5em;font-weight:700;margin-top:.5em}
+.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
+table{border-collapse:collapse;width:100%}
+th,td{border:2px solid var(--ink);padding:.35em .5em;text-align:left}
+th{background:var(--ink);color:#fff}
+
+/* ---- 교육생 폰 ---- */
+body.phone{font-size:20px;min-height:100vh}
+.phone main{padding:1.2em 1em;max-width:640px;margin:0 auto}
+.phone h1{font-size:1.6em;line-height:1.3;margin-bottom:.6em}
+.phone .sub{font-size:.9em;margin-bottom:1.2em}
+.phone input{font-size:1.3em;padding:.6em}
+.phone button{width:100%;font-size:1.25em;padding:.7em;margin-top:.6em}
+.phone .card{background:#fff;border:var(--line);padding:1em;margin-bottom:1em}
+.phone .myname{font-weight:900}
+.phone .label{display:inline-block;background:var(--ink);color:#fff;padding:.1em .5em;font-size:.8em;font-weight:700;margin-bottom:.5em}
+.phone .sentence{font-size:1.5em;font-weight:900;line-height:1.45;word-break:keep-all;background:#fff;border:var(--line);border-left:12px solid var(--accent);padding:.7em;margin-bottom:.8em}
+.phone .countdown{font-size:7em;font-weight:900;text-align:center;line-height:1.2}
+.phone .result{background:#fff;border:var(--line);padding:1.2em;text-align:center;font-size:1.2em;line-height:1.6}
+.phone .result .big{font-size:2em;font-weight:900}
+.phone .result.win{background:var(--accent);color:#fff}
+.phone .tip{font-size:.8em;margin-top:1em;color:#444}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ---- 관리자 ---- */
+body.admin{font-size:16px}
+.admin main{padding:1em;max-width:1100px;margin:0 auto}
+.admin .btns{display:flex;flex-wrap:wrap;gap:.5em;margin:1em 0}
+.admin .btns button{font-size:1.1em}
+.admin #status{font-size:1.2em;padding:.6em;border:var(--line);background:#fff}
+.admin tr.now td{background:#ffe94d}
+.admin h2{margin:1.2em 0 .4em;font-size:1.1em}
+.admin .grid{display:grid;grid-template-columns:2fr 1fr;gap:1em}
+.admin .login{max-width:360px;margin:4em auto;background:#fff;border:var(--line);padding:1.5em}
+
+/* ---- 강의장 스크린 ---- */
+body.screen{font-size:1.6vw;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.screen .bar{font-size:1.2em;padding:.5em 1.2em}
+.screen .view{flex:1;min-height:0}
+.screen #vLobby{display:grid;grid-template-columns:auto 1fr;gap:2.5em;padding:2em 2.5em;align-items:start}
+.screen .qr{width:52vh;height:52vh;background:#fff;border:var(--line);padding:.6em}
+.screen .qr svg{width:100%;height:100%;display:block}
+.screen .bigTitle{font-size:3.2em;font-weight:900;line-height:1.15;margin-bottom:.3em}
+.screen .joinUrl{font-size:1.4em;font-weight:800;background:#fff;border:var(--line);padding:.2em .5em;display:inline-block;margin:.4em 0}
+.screen .people{font-size:2em;font-weight:900;margin-top:.4em}
+.screen .people .count{font-size:2em;color:var(--accent)}
+.screen #names{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.8em;max-height:30vh;overflow:hidden}
+.screen #names span{background:#fff;border:2px solid var(--ink);padding:.1em .5em;font-weight:700}
+.screen #vPlay{display:grid;grid-template-columns:1fr 26em;gap:1.5em;padding:1.2em 2em}
+.screen .qNo{display:inline-block;background:var(--accent);color:#fff;font-weight:900;font-size:1.3em;padding:.15em .6em}
+.screen .sentence{font-size:3.1em;font-weight:900;line-height:1.35;word-break:keep-all;background:#fff;border:var(--line);border-left:18px solid var(--accent);padding:.5em .6em;margin:.4em 0 .5em;min-height:2.8em;display:flex;align-items:center}
+.screen .sentence.countdown{font-size:8em;justify-content:center;border-left:var(--line)}
+.screen .winner{font-size:2.4em;font-weight:800;border:var(--line);background:#fff;padding:.3em .6em;display:flex;gap:.6em;align-items:center}
+.screen .winner.done{background:#ffe94d}
+.screen .winner .label{background:var(--ink);color:#fff;padding:0 .4em;font-size:.7em}
+.screen .winner .time{margin-left:auto;font-variant-numeric:tabular-nums}
+.screen #history{list-style:none;padding:0;margin-top:1em;display:grid;grid-template-columns:repeat(5,1fr);gap:.4em}
+.screen #history li{background:#fff;border:2px solid var(--ink);padding:.3em .4em;display:flex;flex-direction:column;font-size:.85em;min-height:3.6em}
+.screen #history li span:first-child{font-weight:900}
+.screen #history li.now{outline:4px solid var(--accent);outline-offset:-4px}
+.screen .side h2{background:var(--ink);color:#fff;padding:.3em .5em;font-size:1.2em}
+.screen .side table td{background:#fff;font-size:1.1em;font-variant-numeric:tabular-nums}
+.screen tr.r1 td{background:#ffe94d!important;font-weight:900}
+.screen td.empty{text-align:center;color:#666}
+.screen .mini{display:flex;gap:1em;align-items:center;margin-top:1em;background:#fff;border:var(--line);padding:.5em}
+.screen .mini .qr{width:12vh;height:12vh;border:0;padding:0}
+.screen #vDone{padding:1.5em 3em}
+.screen #vDone table{font-size:1.5em}
+.screen #vDone td{background:#fff}

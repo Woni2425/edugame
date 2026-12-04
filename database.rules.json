@@ -1,0 +1,40 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "state": {
+      ".read": true,
+      ".write": "newData.parent().child('lock').child('1234').val() === now"
+    },
+    "players": {
+      ".read": true,
+      ".write": "newData.parent().child('lock').child('1234').val() === now",
+      "$pid": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['name', 'joinedAt']) && newData.child('name').isString() && newData.child('name').val().length <= 20 && newData.child('joinedAt').val() === now"
+      }
+    },
+    "names": {
+      ".read": true,
+      ".write": "newData.parent().child('lock').child('1234').val() === now",
+      "$n": {
+        ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+      }
+    },
+    "rounds": {
+      ".read": true,
+      ".write": "newData.parent().child('lock').child('1234').val() === now",
+      "$q": {
+        "winner": {
+          ".write": "!data.exists() && root.child('state/phase').val() === 'playing' && root.child('rounds').child($q).child('startAt').val() + 3000 <= now",
+          ".validate": "newData.hasChildren(['pid', 'name', 'at']) && newData.child('at').val() === now && root.child('players').child(newData.child('pid').val()).exists()"
+        }
+      }
+    },
+    "lock": {
+      "$k": {
+        ".write": "$k === '1234' && newData.val() === now"
+      }
+    }
+  }
+}

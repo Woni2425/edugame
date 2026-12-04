@@ -1,5 +1,5 @@
 import { ref, set, get, runTransaction } from 'firebase/database';
-import { db, onValue, serverTimestamp, serverNow, SENTENCES, COUNTDOWN_MS, COURSE, qk, $, esc, sec, roundRecord, ranking } from './common.js';
+import { db, onValue, serverTimestamp, serverNow, SENTENCES, COUNTDOWN_MS, COURSE, qk, $, esc, sec, roundRecord, ranking, setHTML, avatar, medal } from './common.js';
 
 let pid = localStorage.getItem('tg_pid');
 let me = null;          // { name }
@@ -121,15 +121,17 @@ function render() {
     return;
   }
   for (const el of document.querySelectorAll('.myname')) el.textContent = me.name;
+  setHTML($('myAv'), avatar(me.name));
   const phase = state ? state.phase : 'lobby';
 
   if (phase === 'done') {
     show('vDone');
     const list = ranking(rounds, players);
     const mine = list.find((p) => p.pid === pid);
-    $('doneMine').innerHTML = mine
-      ? `<b>${mine.rank}위</b><br>1등 ${mine.wins}회 · 기록 합계 ${sec(mine.total)}초`
-      : '이번에는 1등이 없었어요.<br>함께해 주셔서 감사합니다!';
+    setHTML($('doneMine'), mine
+      ? `<div class="result${mine.rank === 1 ? ' win' : ''} pop"><span class="emoji">${mine.rank <= 3 ? medal(mine.rank) : '👏'}</span><div class="big">${mine.rank}위</div>
+         <div class="stats"><div>1등 횟수<b>${mine.wins}회</b></div><div>기록 합계<b>${sec(mine.total)}초</b></div></div></div>`
+      : '<div class="result pop"><span class="emoji">👏</span><div class="big">수고하셨어요!</div><div>함께해 주셔서 감사합니다</div></div>');
     return;
   }
   if (phase !== 'playing') {
@@ -150,20 +152,17 @@ function render() {
   const rec = roundRecord(round);
   if (rec) {
     show('vResult');
-    if (rec.pid === pid) {
-      $('resultBox').className = 'result win';
-      $('resultBox').innerHTML = `<div class="big">1등!</div><div>${sec(rec.ms)}초</div>`;
-    } else {
-      $('resultBox').className = 'result';
-      $('resultBox').innerHTML = `<div>이번 문제 1등</div><div class="big">${esc(rec.name)}</div><div>${sec(rec.ms)}초</div>`;
-    }
+    setHTML($('resultBox'), rec.pid === pid
+      ? `<div class="result win pop"><span class="emoji">🏆</span><div class="big">1등이에요!</div><span class="time">${sec(rec.ms)}초</span></div>`
+      : `<div class="result pop"><span class="emoji">⚡</span><div>이번 문제 1등은</div><div class="big who">${avatar(rec.name)}${esc(rec.name)}님</div><span class="time">${sec(rec.ms)}초</span></div>`);
     return;
   }
 
   const left = (round.startAt || state.startAt || 0) + COUNTDOWN_MS - serverNow();
   if (!round.startAt || left > 0) {
     show('vCount');
-    $('count').textContent = round.startAt ? Math.ceil(left / 1000) : '…';
+    const c = String(round.startAt ? Math.ceil(left / 1000) : '…');
+    if ($('count').textContent !== c) { $('count').textContent = c; $('count').classList.remove('pop'); void $('count').offsetWidth; $('count').classList.add('pop'); }
     return;
   }
   if ($('vPlay').hidden) {

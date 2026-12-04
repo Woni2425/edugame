@@ -58,3 +58,19 @@ export function ranking(rounds, players) {
   });
   return list;
 }
+
+// 내용이 바뀔 때만 다시 그리기 (애니메이션이 반복 재생되지 않도록)
+export function setHTML(el, html) {
+  if (el._h !== html) { el.innerHTML = html; el._h = html; }
+}
+
+// 이름 첫 글자로 만든 동그란 아이콘
+const PALETTE = [['#e8f3ff', '#3182f6'], ['#e5f8ee', '#00a661'], ['#fff3e0', '#f08c00'], ['#ffeef0', '#f04452'], ['#f1ecff', '#7c4dff'], ['#e3f8fb', '#0aa5b8'], ['#fdeef7', '#e0428e']];
+export function avatar(name, cls = '') {
+  const s = String(name || '?');
+  let h = 0;
+  for (const c of s.replace(/\(\d+\)$/, '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const [bg, fg] = PALETTE[h % PALETTE.length];
+  return `<span class="av ${cls}" style="background:${bg};color:${fg}">${esc(s.trim()[0] || '?')}</span>`;
+}
+export const medal = (rank) => ({ 1: '🥇', 2: '🥈', 3: '🥉' }[rank] || `<span class="rk">${rank}</span>`);

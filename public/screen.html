@@ -4,48 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>강의장 스크린 - 타자 빨리쓰기</title>
+<title>강의장 스크린 · 타자 빨리쓰기</title>
 <link rel="stylesheet" href="/font/pretendard.css">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="screen">
-<div class="bar"><span class="course"></span><span>타자 빨리쓰기 · 접속 <b class="count">0</b>명</span></div>
+<header><span class="logo">⌨️ 타자 빨리쓰기 <span class="chip gray course"></span></span><span class="live"><span class="dot"></span><span>접속 <b class="count">0</b>명</span></span></header>
 
 <section class="view" id="vLobby">
-  <div class="qr"></div>
+  <div class="card qrCard"><div class="qr"></div><span class="joinUrl"></span></div>
   <div>
-    <div class="bigTitle">타자 빨리쓰기</div>
+    <span class="chip">아이스브레이킹</span>
+    <div class="bigTitle">누가 가장 빠를까요?</div>
     <div class="lead">휴대폰 카메라로 QR을 찍고<br>이름을 입력해 주세요</div>
-    <div class="joinUrl"></div>
-    <div class="people">지금 접속 <span class="count">0</span>명</div>
+    <div class="people"><span class="count">0</span>명 입장</div>
     <div id="names"></div>
   </div>
 </section>
 
 <section class="view" id="vPlay" hidden>
-  <div>
-    <div class="panel">
-      <span class="label qNo" id="qNo"></span>
+  <div class="main">
+    <div class="card qCard">
+      <span class="chip" id="qNo"></span>
       <div class="sentence" id="sentence"></div>
       <div class="winner" id="winner"></div>
     </div>
     <ul id="history"></ul>
   </div>
   <div class="side">
-    <div class="panel"><h2>누적 순위</h2>
-    <table><tbody id="rank"></tbody></table></div>
-    <div class="panel mini"><div class="qr"></div><div>늦게 오신 분도<br>QR로 입장하세요</div></div>
+    <div class="card rankCard"><h2>누적 순위</h2><div class="rows" id="rank"></div></div>
+    <div class="card mini"><div class="qr"></div><div>늦게 오신 분도<br>QR로 입장하세요</div></div>
   </div>
 </section>
 
 <section class="view" id="vDone" hidden>
   <div>
-    <div class="bigTitle">최종 순위</div>
+    <span class="chip">최종 결과</span>
+    <div class="bigTitle">오늘의 타자왕 🏆</div>
     <div class="podium" id="podium"></div>
   </div>
-  <div class="panel">
-    <table><thead><tr><th>순위</th><th>이름</th><th>1등 횟수</th><th>기록 합계</th></tr></thead><tbody id="finalRank"></tbody></table>
-  </div>
+  <div class="card rankCard"><h2>전체 순위</h2><div class="rows" id="finalRank"></div></div>
 </section>
 
 <script type="module" src="/js/screen.js"></script>

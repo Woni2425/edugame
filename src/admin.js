@@ -1,5 +1,5 @@
 import { ref } from 'firebase/database';
-import { db, onValue, update, serverTimestamp, SENTENCES, COURSE, qk, $, esc, sec, roundRecord, ranking } from './common.js';
+import { db, onValue, update, serverTimestamp, SENTENCES, COURSE, qk, $, esc, sec, roundRecord, ranking, avatar, medal } from './common.js';
 
 const PW_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
 let pw = sessionStorage.getItem('tg_admin') || '';
@@ -84,20 +84,20 @@ function render() {
   const phase = state ? state.phase : 'lobby';
   const label = { lobby: '대기 중', playing: '문제 진행 중', done: '최종 결과 표시 중' }[phase] || phase;
   const q = state && typeof state.q === 'number' ? state.q : null;
-  $('status').innerHTML = `상태: <b>${label}</b> · 접속 인원: <b>${n}명</b>` + (q !== null ? ` · 현재 문제: <b>${q + 1}번</b>` : '');
+  $('status').innerHTML = `<div>상태<b class="live">${label}</b></div><div>접속 인원<b>${n}명</b></div><div>현재 문제<b>${q !== null ? q + 1 + ' / ' + SENTENCES.length : '-'}</b></div>`;
 
   $('qList').innerHTML = SENTENCES.map((s, i) => {
     const r = roundRecord(rounds[qk(i)]);
     const cls = q === i && phase === 'playing' ? ' class="now"' : '';
-    return `<tr${cls}><td>${i + 1}</td><td>${esc(s)}</td><td>${r ? esc(r.name) + ' (' + sec(r.ms) + '초)' : ''}</td></tr>`;
+    return `<tr${cls}><td>${i + 1}</td><td>${esc(s)}</td><td>${r ? `<span class="who">${avatar(r.name)}${esc(r.name)}</span>` : ''}</td><td>${r ? sec(r.ms) + '초' : ''}</td></tr>`;
   }).join('');
 
   const list = ranking(rounds, players);
   $('rank').innerHTML = list.length
-    ? list.map((p) => `<tr><td>${p.rank}</td><td>${esc(p.name)}</td><td>${p.wins}</td><td>${sec(p.total)}</td></tr>`).join('')
+    ? list.map((p) => `<tr><td>${medal(p.rank)}</td><td><span class="who">${avatar(p.name)}${esc(p.name)}</span></td><td>${p.wins}회</td><td>${sec(p.total)}초</td></tr>`).join('')
     : '<tr><td colspan="4">아직 기록이 없습니다</td></tr>';
 
-  $('players').textContent = Object.values(players).map((p) => p.name).join(', ') || '없음';
+  $('players').innerHTML = Object.values(players).map((p) => `<span>${esc(p.name)}</span>`).join('') || '<span>아직 없음</span>';
 }
 
 if (pw) { sha256(pw).then((h) => (h === PW_HASH ? enter() : null)); }

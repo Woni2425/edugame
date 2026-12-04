@@ -1,17 +1,14 @@
 import { ref } from 'firebase/database';
-import qrcode from 'qrcode-generator';
+import { SITE_URL, QR_SVG } from './qr.gen.js';
 import { db, onValue, serverNow, SENTENCES, COUNTDOWN_MS, COURSE, qk, $, esc, sec, roundRecord, ranking, setHTML, avatar, medal } from './common.js';
 
 let state = null, rounds = {}, players = {};
-const joinUrl = location.origin + '/';
+const joinUrl = SITE_URL;
 
 for (const el of document.querySelectorAll('.course')) el.textContent = COURSE;
 for (const el of document.querySelectorAll('.joinUrl')) el.textContent = joinUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-const qr = qrcode(0, 'M');
-qr.addData(joinUrl);
-qr.make();
-for (const el of document.querySelectorAll('.qr')) el.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 1, scalable: true });
+for (const el of document.querySelectorAll('.qr')) el.innerHTML = QR_SVG;
 
 function show(id) {
   for (const el of document.querySelectorAll('.view')) el.hidden = el.id !== id;

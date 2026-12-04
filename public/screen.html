@@ -46,6 +46,26 @@
   <div class="card rankCard"><h2>전체 순위</h2><div class="rows" id="finalRank"></div></div>
 </section>
 
+<button id="gear" class="gear" title="진행 모드">⚙️</button>
+<div id="ctlLogin" class="ctlLogin" hidden>
+  <form id="ctlForm" class="card" autocomplete="off">
+    <b>진행 모드</b>
+    <p>비밀번호를 입력하면 이 화면에서 바로 진행할 수 있어요.</p>
+    <input id="ctlPw" type="password" placeholder="비밀번호">
+    <div class="row2"><button type="button" id="ctlCancel" class="ghost">취소</button><button>확인</button></div>
+    <p class="msg bad" id="ctlMsg"></p>
+  </form>
+</div>
+<div id="ctlBar" class="ctlBar" hidden>
+  <span id="ctlStatus" class="st"></span>
+  <button id="cNext"></button>
+  <button id="cRetry" class="ghost">다시 출제</button>
+  <button id="cDone" class="dark">🏆 최종 결과</button>
+  <button id="cLobby" class="ghost">대기 화면</button>
+  <button id="cHide" class="ghost" title="막대 숨기기">✕</button>
+  <span class="keys">스페이스·→ 다음 · R 다시 · F 결과 · L 대기</span>
+</div>
+<div id="toast" class="toast"></div>
 <script type="module" src="/js/screen.js"></script>
 </body>
 </html>

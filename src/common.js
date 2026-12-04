@@ -74,3 +74,16 @@ export function avatar(name, cls = '') {
   return `<span class="av ${cls}" style="background:${bg};color:${fg}">${esc(s.trim()[0] || '?')}</span>`;
 }
 export const medal = (rank) => ({ 1: '🥇', 2: '🥈', 3: '🥉' }[rank] || `<span class="rk">${rank}</span>`);
+
+// ---- 진행(관리자) 공통 ----
+export const PW_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+export async function sha256(t) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+}
+// 비밀번호 확인값(lock)을 같은 순간에 함께 써야 서버가 받아들임
+export const adminWrite = (pw, changes) => update(ref(db), { ...changes, ['lock/' + pw]: serverTimestamp() });
+export const startQuestion = (pw, i) => adminWrite(pw, {
+  state: { phase: 'playing', q: i, startAt: serverTimestamp() },
+  [`rounds/${qk(i)}`]: { startAt: serverTimestamp() },
+});

@@ -26,9 +26,10 @@ writeFileSync('src/qr.gen.js', `export const SITE_URL = ${JSON.stringify(SITE_UR
 // Firebase는 Google 공식 CDN에서 불러옴 (배포 파일을 작게 유지)
 const V = '13.4.0';
 const cdn = { 'firebase/app': 'firebase-app.js', 'firebase/database': 'firebase-database.js' };
+const LOCAL = !!process.env.LOCAL; // 시험용: Firebase를 파일 안에 포함
 await build({
   entryPoints: { player: 'src/player.js', admin: 'src/admin.js', screen: 'src/screen.js' },
-  bundle: true, format: 'esm', minify: true, splitting: true, outdir: 'public/js', target: 'es2020', charset: 'utf8',
-  plugins: [{ name: 'cdn', setup(b) { b.onResolve({ filter: /^firebase\/(app|database)$/ }, (a) => ({ path: `https://www.gstatic.com/firebasejs/${V}/${cdn[a.path]}`, external: true })); } }],
+  bundle: true, format: 'esm', minify: true, splitting: true, outdir: LOCAL ? 'test/build/js' : 'public/js', target: 'es2020', charset: 'utf8',
+  plugins: LOCAL ? [] : [{ name: 'cdn', setup(b) { b.onResolve({ filter: /^firebase\/(app|database)$/ }, (a) => ({ path: `https://www.gstatic.com/firebasejs/${V}/${cdn[a.path]}`, external: true })); } }],
 });
 console.log('build ok', SITE_URL, svg.length);

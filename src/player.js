@@ -104,7 +104,7 @@ $('playForm').addEventListener('submit', async (e) => {
     await runTransaction(ref(db, `rounds/${qk(q)}/winner`), (cur) => {
       if (cur) return; // 이미 1등이 있음 → 기록하지 않음
       return { pid, name: me.name, at: serverTimestamp() };
-    });
+    }, { applyLocally: false }); // 서버가 확정한 1등만 화면에 표시
   } catch (err) {
     console.warn(err); // 다른 사람이 먼저 1등을 한 경우 등
   } finally {

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>강의장 스크린 - 타자 빨리쓰기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="screen">
@@ -14,7 +15,7 @@
   <div class="qr"></div>
   <div>
     <div class="bigTitle">타자 빨리쓰기</div>
-    <div style="font-size:1.5em">휴대폰 카메라로 QR을 찍고 이름을 입력해 주세요.</div>
+    <div class="lead">휴대폰 카메라로 QR을 찍고<br>이름을 입력해 주세요</div>
     <div class="joinUrl"></div>
     <div class="people">지금 접속 <span class="count">0</span>명</div>
     <div id="names"></div>
@@ -23,21 +24,28 @@
 
 <section class="view" id="vPlay" hidden>
   <div>
-    <span class="qNo" id="qNo"></span>
-    <div class="sentence" id="sentence"></div>
-    <div class="winner" id="winner"></div>
+    <div class="panel">
+      <span class="label qNo" id="qNo"></span>
+      <div class="sentence" id="sentence"></div>
+      <div class="winner" id="winner"></div>
+    </div>
     <ul id="history"></ul>
   </div>
   <div class="side">
-    <h2>누적 순위</h2>
-    <table><tbody id="rank"></tbody></table>
-    <div class="mini"><div class="qr"></div><div>늦게 오신 분도<br>QR로 입장하세요</div></div>
+    <div class="panel"><h2>누적 순위</h2>
+    <table><tbody id="rank"></tbody></table></div>
+    <div class="panel mini"><div class="qr"></div><div>늦게 오신 분도<br>QR로 입장하세요</div></div>
   </div>
 </section>
 
 <section class="view" id="vDone" hidden>
-  <div class="bigTitle">최종 순위</div>
-  <table><thead><tr><th>순위</th><th>이름</th><th>1등 횟수</th><th>기록 합계</th></tr></thead><tbody id="finalRank"></tbody></table>
+  <div>
+    <div class="bigTitle">최종 순위</div>
+    <div class="podium" id="podium"></div>
+  </div>
+  <div class="panel">
+    <table><thead><tr><th>순위</th><th>이름</th><th>1등 횟수</th><th>기록 합계</th></tr></thead><tbody id="finalRank"></tbody></table>
+  </div>
 </section>
 
 <script type="module" src="/js/screen.js"></script>

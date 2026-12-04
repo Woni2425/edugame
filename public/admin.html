@@ -5,40 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>관리자 - 타자 빨리쓰기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="admin">
 <div class="bar"><span id="course"></span><span class="tag">관리자</span></div>
 <main>
   <form class="login" id="login" autocomplete="off">
-    <h1 style="margin-bottom:.6em">관리자 로그인</h1>
+    <h1>관리자 로그인</h1>
     <input id="pw" type="password" placeholder="비밀번호">
-    <button class="primary" style="width:100%;margin-top:.6em">로그인</button>
+    <button>로그인</button>
     <p class="msg bad" id="loginMsg"></p>
   </form>
   <div id="panel" hidden>
-    <div id="status"></div>
+    <div class="box"><div id="status"></div>
     <div class="btns">
-      <button id="btnStart" class="primary">시작 (1번 문제)</button>
-      <button id="btnNext" class="primary">다음 문제 ▶</button>
+      <button id="btnStart" >시작 (1번 문제)</button>
+      <button id="btnNext" >다음 문제 ▶</button>
       <button id="btnRetry" class="ghost">이 문제 다시 출제</button>
-      <button id="btnDone">최종 결과 표시</button>
+      <button id="btnDone" class="dark">최종 결과 표시</button>
       <button id="btnLobby" class="ghost">대기 화면(QR)으로</button>
       <button id="btnReset" class="warn">초기화</button>
     </div>
-    <p class="msg" id="msg"></p>
+    <p class="msg" id="msg"></p></div>
     <div class="grid">
-      <div>
+      <div class="box">
         <h2>문제와 1등</h2>
         <table><thead><tr><th>#</th><th>문장</th><th>1등 (기록)</th></tr></thead><tbody id="qList"></tbody></table>
       </div>
-      <div>
+      <div class="box">
         <h2>누적 순위</h2>
         <table><thead><tr><th>순위</th><th>이름</th><th>1등</th><th>합계(초)</th></tr></thead><tbody id="rank"></tbody></table>
       </div>
     </div>
-    <h2>참가자</h2>
-    <p id="players"></p>
+    <div class="box"><h2>참가자</h2>
+    <p id="players"></p></div>
   </div>
 </main>
 <script type="module" src="/js/admin.js"></script>

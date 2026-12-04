@@ -31,7 +31,9 @@ function render() {
 
   if (phase === 'done') {
     show('vDone');
-    $('finalRank').innerHTML = rankRows(list, 15);
+    $('finalRank').innerHTML = rankRows(list, 12);
+    $('podium').innerHTML = list.filter((p) => p.rank <= 3).slice(0, 5).map((p) =>
+      `<div><span class="r">${p.rank}위</span><span>${esc(p.name)}</span><span class="s">${p.wins}승 · ${sec(p.total)}초</span></div>`).join('') || '<div>기록 없음</div>';
     return;
   }
   if (phase !== 'playing') {
@@ -55,8 +57,8 @@ function render() {
     $('sentence').textContent = SENTENCES[q];
   }
   $('winner').innerHTML = rec
-    ? `<span class="label">1등</span><b>${esc(rec.name)}</b><span class="time">${sec(rec.ms)}초</span>`
-    : (!round.startAt || left > 0 ? '<span class="label">준비</span>' : '<span class="label">입력 중…</span>');
+    ? `<span class="label">1등</span><span>${esc(rec.name)}</span><span class="time">${sec(rec.ms)}초</span>`
+    : (!round.startAt || left > 0 ? '<span>잠시 후 문장이 나옵니다</span>' : '<span>모두 입력 중…</span>');
   $('winner').className = rec ? 'winner done' : 'winner';
   $('history').innerHTML = SENTENCES.map((s, i) => {
     const r = roundRecord(rounds[qk(i)]);

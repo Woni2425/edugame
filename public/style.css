@@ -1,6 +1,6 @@
 *{box-sizing:border-box;border-radius:0!important;margin:0}
 :root{--blue:#3182f6;--blue-d:#1b64da;--blue-l:#e8f3ff;--text:#191f28;--sub:#4e5968;--muted:#8b95a1;--gray:#f2f4f6;--line:#e5e8eb;--red:#f04452}
-html,body{background:#fff;color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+html,body{background:#fff;color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;word-break:keep-all}
 button,input{font:inherit;color:inherit;letter-spacing:inherit}
 button{background:var(--blue);color:#fff;border:0;padding:.85em 1.2em;font-weight:600;cursor:pointer;transition:background .15s,transform .05s}
 button:hover{background:var(--blue-d)}

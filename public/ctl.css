@@ -1,6 +1,8 @@
 /* ---- 스크린 진행 모드 ---- */
 .screen .gear{position:fixed;right:1em;bottom:1em;width:2.6em;height:2.6em;padding:0;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:1em;opacity:.25;transition:opacity .2s}
 .screen .gear:hover,.screen.awake .gear{opacity:1}
+.screen .gear{min-width:44px;min-height:44px;font-size:max(1em,20px);z-index:50}
+@media (hover:none){.screen .gear{opacity:.7}}
 .screen .ctlLogin{position:fixed;inset:0;background:rgba(25,31,40,.35);display:grid;place-items:center;z-index:20;backdrop-filter:blur(4px)}
 .screen .ctlLogin form{width:24em;padding:1.8em;display:flex;flex-direction:column;gap:.7em}
 .screen .ctlLogin b{font-size:1.4em}
@@ -14,3 +16,6 @@
 .screen .ctlBar .keys{color:var(--muted);font-size:.8em;margin:0 .6em;white-space:nowrap}
 .screen .toast{position:fixed;left:50%;top:1.2em;transform:translate(-50%,-20px);background:#191f28;color:#fff;padding:.7em 1.3em;border-radius:999px;font-weight:600;opacity:0;transition:all .25s;z-index:30;pointer-events:none}
 .screen .toast.show{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.screen .ctlBar{font-size:max(.9em,13px)}.screen .ctlBar .keys{display:none}}
+@media (max-width:700px){body.screen{height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto;font-size:3vw}.screen #vLobby{grid-template-columns:1fr;padding:1em 1.5em 5em}.screen #vLobby>*{min-width:0}.screen .qrCard{max-width:100%;box-sizing:border-box}.screen .qrCard svg{max-width:100%;height:auto}}
+@media (max-width:700px){.screen .ctlBar{flex-wrap:wrap;justify-content:center;width:94vw;box-sizing:border-box;border-radius:1.2em;padding:.6em}.screen .ctlBar button{padding:.7em .9em}}

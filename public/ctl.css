@@ -48,3 +48,11 @@
 .screen .sw input{width:1.3em;height:1.3em}
 .screen input[type=range]{padding:0;background:none;box-shadow:none}
 .screen .setTabs button:hover{background:rgba(255,255,255,.6)}.screen .setTabs button.on:hover{background:#fff}
+/* 진행 막대가 화면 내용을 가리지 않도록: 진행 모드에서는 아래쪽에 막대 자리를 비워 둠 */
+@media (min-width:701px){
+.screen.ctl{padding-bottom:3.4em}
+.screen .ctlBar{bottom:.45em;font-size:.72em;padding:.35em .45em .35em .9em;gap:.35em}
+.screen .ctlBar button{padding:.5em .95em}
+.screen .ctlBar .keys{display:none}
+.screen.ctl .gear{bottom:.5em;right:.6em}
+}

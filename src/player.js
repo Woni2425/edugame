@@ -1,5 +1,5 @@
 import { ref, set, get, runTransaction } from 'firebase/database';
-import { db, onValue, serverTimestamp, serverNow, SENTENCES, COUNTDOWN_MS, COURSE, qk, $, esc, sec, roundRecord, ranking, setHTML, avatar, medal } from './common.js';
+import { db, onValue, serverTimestamp, serverNow, cfg, watchConfig, COUNTDOWN_MS, qk, $, esc, sec, roundSubs, ranking, setHTML, avatar, medal } from './common.js';
 
 let pid = localStorage.getItem('tg_pid');
 let me = null;          // { name }
@@ -9,7 +9,6 @@ let players = {};
 let currentQ = null;
 let busy = false;
 
-$('course').textContent = COURSE;
 
 function show(id) {
   for (const el of document.querySelectorAll('.view')) el.hidden = el.id !== id;
@@ -86,7 +85,7 @@ $('playForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (busy || !state || state.phase !== 'playing' || !me) return;
   const q = state.q;
-  const target = SENTENCES[q];
+  const target = cfg.sentences[q];
   const typed = input.value.trim();
   if (!typed) return;
   if (typed !== target) {
@@ -100,13 +99,10 @@ $('playForm').addEventListener('submit', async (e) => {
   $('submitBtn').disabled = true;
   flash('정답! 기록 확인 중...', 'msg good');
   try {
-    // 가장 먼저 도착한 1명만 1등으로 기록됨 (서버가 한 번에 하나씩 처리)
-    await runTransaction(ref(db, `rounds/${qk(q)}/winner`), (cur) => {
-      if (cur) return; // 이미 1등이 있음 → 기록하지 않음
-      return { pid, name: me.name, at: serverTimestamp() };
-    }, { applyLocally: false }); // 서버가 확정한 1등만 화면에 표시
+    // 정답 시각은 서버 시계로 기록 (한 문제에 한 번만 기록됨)
+    await set(ref(db, `rounds/${qk(q)}/sub/${pid}`), { at: serverTimestamp() });
   } catch (err) {
-    console.warn(err); // 다른 사람이 먼저 1등을 한 경우 등
+    console.warn(err); // 이미 제출했거나 문제가 바뀐 경우
   } finally {
     busy = false;
     $('submitBtn').disabled = false;
@@ -129,8 +125,8 @@ function render() {
     const list = ranking(rounds, players);
     const mine = list.find((p) => p.pid === pid);
     setHTML($('doneMine'), mine
-      ? `<div class="result${mine.rank === 1 ? ' win' : ''} pop"><span class="emoji">${mine.rank <= 3 ? medal(mine.rank) : '👏'}</span><div class="big">${mine.rank}위</div>
-         <div class="stats"><div>1등 횟수<b>${mine.wins}회</b></div><div>기록 합계<b>${sec(mine.total)}초</b></div></div></div>`
+      ? `<div class="result${mine.rank === 1 ? ' win' : ''} pop"><span class="emoji">${mine.rank <= 3 ? medal(mine.rank) : '👏'}</span><div class="big">${mine.rank}위 · ${mine.pts}점</div>
+         <div class="stats"><div>정답<b>${mine.solved}문제</b></div><div>1등<b>${mine.firsts}회</b></div></div></div>`
       : '<div class="result pop"><span class="emoji">👏</span><div class="big">수고하셨어요!</div><div>함께해 주셔서 감사합니다</div></div>');
     return;
   }
@@ -146,17 +142,23 @@ function render() {
     input.value = '';
     flash('', 'msg');
   }
-  $('qNo').textContent = `${q + 1} / ${SENTENCES.length}`;
-  $('qNo2').textContent = `${q + 1} / ${SENTENCES.length}`;
+  const N = cfg.sentences.length;
+  $('qNo').textContent = `${q + 1} / ${N}`;
+  $('qNo2').textContent = `${q + 1} / ${N}`;
 
-  const rec = roundRecord(round);
-  if (rec) {
+  const subs = roundSubs(round, players);
+  const total = Object.keys(players).length;
+  const mine = subs.find((p) => p.pid === pid);
+  if (mine) {
     show('vResult');
-    setHTML($('resultBox'), rec.pid === pid
-      ? `<div class="result win pop"><span class="emoji">🏆</span><div class="big">1등이에요!</div><span class="time">${sec(rec.ms)}초</span></div>`
-      : `<div class="result pop"><span class="emoji">⚡</span><div>이번 문제 1등은</div><div class="big who">${avatar(rec.name)}${esc(rec.name)}님</div><span class="time">${sec(rec.ms)}초</span></div>`);
+    const first = subs[0];
+    setHTML($('resultBox'), `<div class="result${mine.rank === 1 ? ' win' : ''} pop"><span class="emoji">${mine.rank <= 3 ? medal(mine.rank) : '✅'}</span>
+      <div class="big">${mine.rank}등이에요!</div><span class="time">${sec(mine.ms)}초 · +${mine.pts}점</span></div>`);
+    setHTML($('resultInfo'), `<div class="liveBar"><b>정답 ${subs.length}</b> / ${total}명</div>`
+      + (mine.rank === 1 ? '' : `<div class="firstLine">이번 문제 1등 ${avatar(first.name)}<b>${esc(first.name)}</b>님 · ${sec(first.ms)}초</div>`));
     return;
   }
+  setHTML($('liveCount'), subs.length ? `벌써 <b>${subs.length}명</b>이 정답을 냈어요!` : '아직 정답자가 없어요. 1등을 노려 보세요!');
 
   const left = (round.startAt || state.startAt || 0) + COUNTDOWN_MS - serverNow();
   if (!round.startAt || left > 0) {
@@ -167,15 +169,15 @@ function render() {
   }
   if ($('vPlay').hidden) {
     show('vPlay');
-    $('sentence').textContent = SENTENCES[q];
     input.focus();
   }
-  $('sentence').textContent = SENTENCES[q];
+  $('sentence').textContent = cfg.sentences[q] || '';
 }
 
 onValue(ref(db, 'state'), (s) => { state = s.val(); render(); });
 onValue(ref(db, 'rounds'), (s) => { rounds = s.val() || {}; render(); });
-onValue(ref(db, 'players'), (s) => { players = s.val() || {}; });
+onValue(ref(db, 'players'), (s) => { players = s.val() || {}; render(); });
+watchConfig(() => { $('course').textContent = cfg.title; render(); });
 setInterval(() => { if (state && state.phase === 'playing' && !$('vCount').hidden) render(); }, 100);
 
 listenMe();

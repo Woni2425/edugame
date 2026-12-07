@@ -48,33 +48,35 @@ check(await denied(set(ref(hacker, 'players/pid3'), { name: '사칭', joinedAt: 
 const seen = new Array(N).fill(null);
 players.forEach((p, k) => onValue(ref(p.db, 'state'), (s) => { seen[k] = s.val(); }));
 
-const wins = {};
+check(await denied(update(ref(hacker), { config: { title: 'x' } })), '설정(문장) 변경 → 거부');
+check(await denied(set(ref(hacker, 'players/pid3'), null)), '다른 사람 내보내기 → 거부');
+
+const firsts = {};
 for (let q = 0; q < 10; q++) {
   console.log(`[4-${q + 1}] 문제 ${q + 1}: ${N}명이 거의 동시에 정답 제출`);
   await adminWrite({ state: { phase: 'playing', q, startAt: serverTimestamp() }, [`rounds/q${q}`]: { startAt: serverTimestamp() } });
   await sleep(300);
   check(seen.every((s) => s && s.phase === 'playing' && s.q === q), `${N}명 모두 문제 ${q + 1} 수신`);
-  if (q === 0) check(await denied(set(ref(players[0].db, 'rounds/q0/winner'), { pid: 'pid0', name: 'x', at: serverTimestamp() })), '카운트다운(3초) 전 제출 → 거부');
+  if (q === 0) check(await denied(set(ref(players[0].db, 'rounds/q0/sub/pid0'), { at: serverTimestamp() })), '카운트다운(3초) 전 제출 → 거부');
   await sleep(3000);
-  const results = await Promise.all(players.map(async (p) => {
+  const ok = await Promise.all(players.map(async (p) => {
     await sleep(Math.random() * 30); // 0~30ms 사이에 몰려서 제출
-    try {
-      const r = await runTransaction(ref(p.db, `rounds/q${q}/winner`), (cur) => (cur ? undefined : { pid: p.pid, name: p.name, at: serverTimestamp() }));
-      return r.committed ? p.pid : null;
-    } catch { return null; }
+    try { await set(ref(p.db, `rounds/q${q}/sub/${p.pid}`), { at: serverTimestamp() }); return true; } catch { return false; }
   }));
-  const winners = results.filter(Boolean);
-  const w = (await get(ref(admin, `rounds/q${q}`))).val();
-  check(winners.length === 1 && w.winner.pid === winners[0], `1등은 딱 1명: ${w.winner.name} (${((w.winner.at - w.startAt - 3000) / 1000).toFixed(2)}초)`);
-  wins[w.winner.pid] = (wins[w.winner.pid] || 0) + 1;
-  check(await denied(set(ref(players[5].db, `rounds/q${q}/winner`), { pid: 'pid5', name: '교육생5', at: serverTimestamp() })), '1등 기록 덮어쓰기 → 거부');
+  const r = (await get(ref(admin, `rounds/q${q}`))).val();
+  const subs = Object.entries(r.sub || {}).sort((a, b) => a[1].at - b[1].at);
+  check(ok.every(Boolean) && subs.length === N, `정답 ${subs.length}명 모두 기록 · 1등 ${subs[0][0]} (${((subs[0][1].at - r.startAt - 3000) / 1000).toFixed(2)}초) · 꼴찌 ${((subs[N - 1][1].at - r.startAt - 3000) / 1000).toFixed(2)}초`);
+  firsts[subs[0][0]] = (firsts[subs[0][0]] || 0) + 1;
+  check(await denied(set(ref(players[5].db, `rounds/q${q}/sub/pid5`), { at: serverTimestamp() })), '이미 낸 기록 다시 쓰기(시간 줄이기) → 거부');
+  check(await denied(set(ref(hacker, `rounds/q${q}/sub/ghost`), { at: serverTimestamp() })), '입장 안 한 사람 기록 → 거부');
+  if (q > 0) check(await denied(set(ref(players[1].db, `rounds/q${q - 1}/sub/pid1x`), { at: serverTimestamp() })), '지난 문제에 기록 → 거부');
 }
 
 console.log('[5] 최종 결과 / 초기화');
 await adminWrite({ state: { phase: 'done', q: 9 } });
 await sleep(300);
 check(seen.every((s) => s && s.phase === 'done'), '모든 폰에 최종 결과 전환');
-console.log('     1등 횟수:', Object.entries(wins).map(([k, v]) => `${k}=${v}`).join(' '));
+console.log('     1등 횟수:', Object.entries(firsts).map(([k, v]) => `${k}=${v}`).join(' '));
 await adminWrite({ state: { phase: 'lobby' }, players: null, names: null, rounds: null });
 check(!(await get(ref(admin, 'players'))).exists(), '초기화 후 참가자 0명');
 

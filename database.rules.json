@@ -25,11 +25,23 @@
       ".read": true,
       ".write": "newData.parent().child('lock').child('1234').val() === now",
       "$q": {
-        "winner": {
-          ".write": "!data.exists() && root.child('state/phase').val() === 'playing' && root.child('rounds').child($q).child('startAt').val() + 3000 <= now",
-          ".validate": "newData.hasChildren(['pid', 'name', 'at']) && newData.child('at').val() === now && root.child('players').child(newData.child('pid').val()).exists()"
+        "sub": {
+          "$pid": {
+            ".write": "!data.exists() && newData.exists() && root.child('state/phase').val() === 'playing' && root.child('rounds').child($q).child('startAt').val() === root.child('state/startAt').val() && root.child('state/startAt').val() + 3000 <= now && root.child('players').child($pid).exists()",
+            ".validate": "newData.hasChildren(['at'])",
+            "at": {
+              ".validate": "newData.val() === now"
+            },
+            "$other": {
+              ".validate": "false"
+            }
+          }
         }
       }
+    },
+    "config": {
+      ".read": true,
+      ".write": "newData.parent().child('lock').child('1234').val() === now"
     },
     "lock": {
       "$k": {

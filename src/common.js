@@ -32,28 +32,53 @@ export const $ = (id) => document.getElementById(id);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const sec = (ms) => (ms / 1000).toFixed(2);
 
-// 문제별 1등 기록(초)
-export function roundRecord(round, state) {
-  const w = round && round.winner;
-  if (!w || !round.startAt) return null;
-  return { ...w, ms: w.at - (round.startAt + COUNTDOWN_MS) };
+// ---- 설정(과정명 · 문장) : 스크린 설정 메뉴에서 바꿀 수 있음 ----
+export const cfg = { title: COURSE, sentences: SENTENCES };
+export function watchConfig(cb) {
+  onValue(ref(db, 'config'), (s) => {
+    const v = s.val() || {};
+    cfg.title = v.title || COURSE;
+    cfg.sentences = Array.isArray(v.sentences) && v.sentences.length ? v.sentences : SENTENCES;
+    cb && cb();
+  });
 }
 
-// 누적 순위: 1등 횟수 많은 순 → 같으면 1등 기록 합계가 빠른 순
+// 등수별 점수: 1등 10점, 2등 9점 … 10등 1점, 그 뒤도 정답이면 1점
+export const points = (rank) => Math.max(11 - rank, 1);
+
+// 한 문제의 정답자 목록 (빨리 낸 순서, 같은 시각이면 같은 등수)
+export function roundSubs(round, players) {
+  if (!round || !round.startAt || !round.sub) return [];
+  const base = round.startAt + COUNTDOWN_MS;
+  const list = Object.entries(round.sub)
+    .map(([pid, v]) => ({ pid, at: v.at, ms: v.at - base, name: (players && players[pid] && players[pid].name) || '(나간 분)' }))
+    .sort((a, b) => a.at - b.at || (a.pid < b.pid ? -1 : 1));
+  let rank = 0;
+  list.forEach((p, i) => {
+    if (!i || list[i - 1].at !== p.at) rank = i + 1;
+    p.rank = rank;
+    p.pts = points(rank);
+  });
+  return list;
+}
+
+// 누적 순위: 점수 합계 높은 순 → 같으면 정답 기록 합계가 빠른 순
 export function ranking(rounds, players) {
   const map = {};
   for (const key of Object.keys(rounds || {})) {
-    const r = roundRecord(rounds[key]);
-    if (!r) continue;
-    const p = (map[r.pid] ||= { pid: r.pid, name: (players && players[r.pid] && players[r.pid].name) || r.name, wins: 0, total: 0 });
-    p.wins += 1;
-    p.total += r.ms;
+    for (const r of roundSubs(rounds[key], players)) {
+      const p = (map[r.pid] ||= { pid: r.pid, name: r.name, pts: 0, solved: 0, firsts: 0, total: 0 });
+      p.pts += r.pts;
+      p.solved += 1;
+      p.total += r.ms;
+      if (r.rank === 1) p.firsts += 1;
+    }
   }
-  const list = Object.values(map).sort((a, b) => b.wins - a.wins || a.total - b.total);
+  const list = Object.values(map).sort((a, b) => b.pts - a.pts || a.total - b.total);
   let rank = 0;
   list.forEach((p, i) => {
     const prev = list[i - 1];
-    if (!prev || prev.wins !== p.wins || prev.total !== p.total) rank = i + 1;
+    if (!prev || prev.pts !== p.pts || prev.total !== p.total) rank = i + 1;
     p.rank = rank;
   });
   return list;

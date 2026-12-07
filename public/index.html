@@ -7,6 +7,7 @@
 <title>타자 빨리쓰기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/live.css">
 </head>
 <body class="phone">
 <header><span class="logo">⌨️ 타자 빨리쓰기</span><span id="course"></span></header>
@@ -45,6 +46,7 @@
     <span class="chip">문제 <span id="qNo"></span></span>
     <p class="guide">아래 문장을 똑같이 입력하세요</p>
     <div class="sentence" id="sentence"></div>
+    <p class="liveCount" id="liveCount"></p>
     <form id="playForm" autocomplete="off">
       <input id="answer" name="tg-answer-x" type="text" placeholder="여기에 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" inputmode="text" data-lpignore="true" data-form-type="other">
       <button id="submitBtn">제출하기</button>
@@ -55,6 +57,7 @@
 
   <section class="view" id="vResult" hidden>
     <div id="resultBox"></div>
+    <div id="resultInfo"></div>
     <p class="tip" style="text-align:center">다음 문제를 기다려 주세요</p>
   </section>
 

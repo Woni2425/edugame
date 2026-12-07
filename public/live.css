@@ -1,0 +1,38 @@
+/* ---- 실시간 정답자 (스크린) ---- */
+.screen .progress{display:flex;align-items:center;gap:1em;font-size:1.5em;font-weight:700;color:var(--sub)}
+.screen .progress .pTxt{white-space:nowrap}.screen .progress b{color:var(--blue);font-size:1.3em;font-variant-numeric:tabular-nums}
+.screen .progress .pBar{flex:1;height:.7em;border-radius:999px;background:var(--gray);overflow:hidden}
+.screen .progress .pBar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4c9bff,#3182f6);transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.screen .subs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(15,1fr);grid-auto-rows:min-content;gap:.55em;overflow:hidden;align-content:start}
+.screen .subs .wait{grid-column:1/-1;background:rgba(255,255,255,.6);border-radius:22px;padding:1.4em;text-align:center;font-size:1.4em;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:.6em}
+.screen .sub{grid-column:span 3;background:#fff;border-radius:14px;padding:.4em .7em;display:flex;align-items:center;gap:.4em;box-shadow:var(--shadow);font-size:.9em;min-width:0}
+.screen .sub .md{color:var(--muted);font-weight:700}
+.screen .sub.big .nm{min-width:3em}
+.screen .sub .md{width:1.5em;text-align:center;flex:none;font-size:1.1em}
+.screen .sub .av{width:1.8em;height:1.8em;font-size:.8em}
+.screen .sub .nm{font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen .sub .t{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.85em;white-space:nowrap}
+.screen .sub .pt{color:var(--blue);font-weight:800;font-variant-numeric:tabular-nums;width:2.2em;text-align:right}
+.screen .sub.r1,.screen .sub.r2,.screen .sub.r3{grid-column:span 5;padding:.6em .9em}
+.screen .sub.r1{background:linear-gradient(120deg,#4c9bff,#3182f6 60%,#1b64da);color:#fff;font-size:1.1em;box-shadow:0 12px 30px rgba(49,130,246,.35)}
+.screen .sub.r1 .t,.screen .sub.r1 .pt{color:#fff}
+.screen .sub.r1 .t{opacity:.85}
+.screen .sub.r2,.screen .sub.r3{font-size:1.1em;box-shadow:inset 0 0 0 2px var(--blue-l),var(--shadow)}
+.screen .side h2 small{font-size:.6em;color:var(--muted);font-weight:600;margin-left:.4em}
+/* ---- 교육생 폰: 실시간 정답 ---- */
+.phone .liveCount{color:var(--sub);font-size:.92em;font-weight:600;margin:-.3em 0 .6em}.phone .liveCount b{color:var(--blue)}
+.phone .liveBar{margin-top:1em;text-align:center;font-weight:700;color:var(--sub);background:var(--gray2);border:1px solid var(--line);border-radius:16px;padding:.8em}
+.phone .liveBar b{color:var(--blue)}
+.phone .firstLine{margin-top:.6em;display:flex;align-items:center;justify-content:center;gap:.4em;color:var(--sub);font-size:.92em}
+.phone .firstLine .av{width:1.7em;height:1.7em;font-size:.8em}
+.screen #vPlay .qCard{padding:1.3em 2em 1.4em}.screen #vPlay .sentence{font-size:2.9em;margin:.3em 0 .4em;min-height:2.76em}
+.screen #vPlay .sentence.countdown{font-size:6em}
+.screen #vPlay{grid-template-columns:1fr 19em}
+.screen #vPlay .sentence{min-height:0}
+.screen #vPlay .rankCard{padding:1.2em 1.1em .8em}
+.screen #vPlay .row{font-size:.95em;padding:.45em .4em;gap:.5em}
+.screen #vPlay .row .t{width:3.6em}
+.screen #vPlay .mini{padding:.8em 1em;font-size:.9em}.screen #vPlay .mini .qr{width:8vh;height:8vh}
+.screen .subs{gap:.4em}
+.screen .sub{padding:.32em .6em}
+.screen .subs.tight{font-size:.85em}.screen .subs.tighter{font-size:.72em}

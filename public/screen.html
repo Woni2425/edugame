@@ -7,6 +7,7 @@
 <title>강의장 스크린 · 타자 빨리쓰기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/live.css">
 <link rel="stylesheet" href="/ctl.css">
 </head>
 <body class="screen">
@@ -28,12 +29,12 @@
     <div class="card qCard">
       <span class="chip" id="qNo"></span>
       <div class="sentence" id="sentence"></div>
-      <div class="winner" id="winner"></div>
+      <div class="progress" id="progress"></div>
     </div>
-    <ul id="history"></ul>
+    <div class="subs" id="subs"></div>
   </div>
   <div class="side">
-    <div class="card rankCard"><h2>누적 순위</h2><div class="rows" id="rank"></div></div>
+    <div class="card rankCard"><h2>누적 순위 <small>1등 10점 · 2등 9점 …</small></h2><div class="rows" id="rank"></div></div>
     <div class="card mini"><div class="qr"></div><div>늦게 오신 분도<br>QR로 입장하세요</div></div>
   </div>
 </section>
@@ -63,8 +64,38 @@
   <button id="cRetry" class="ghost">다시 출제</button>
   <button id="cDone" class="dark">🏆 최종 결과</button>
   <button id="cLobby" class="ghost">대기 화면</button>
+  <button id="cMusic" class="ghost"></button>
+  <button id="cSet" class="ghost">⚙️ 설정</button>
   <button id="cHide" class="ghost" title="막대 숨기기">✕</button>
-  <span class="keys">스페이스·→ 다음 · R 다시 · F 결과 · L 대기</span>
+  <span class="keys">스페이스·→ 다음 · R 다시 · F 결과 · L 대기 · M 음악</span>
+</div>
+<div id="setPanel" class="setPanel" hidden>
+  <div class="card setBox">
+    <div class="setHead"><b>설정</b><button id="setClose" class="ghost">닫기</button></div>
+    <div id="setTabs" class="setTabs"><button data-t="play">진행</button><button data-t="people">참석자</button><button data-t="text">문장 · 과정명</button><button data-t="sound">음악</button></div>
+    <div class="setPage" id="set_play">
+      <div class="row2"><button id="sLobby" class="ghost">대기 화면(QR)으로</button><button id="sDone" class="dark">🏆 최종 결과 보기</button></div>
+      <div id="qList" class="qList"></div>
+    </div>
+    <div class="setPage" id="set_people" hidden>
+      <p class="hint">입장한 사람 <b id="pplN">0</b>명 · ✕를 누르면 그 사람을 내보내요</p>
+      <div id="pplList" class="pplList"></div>
+      <div class="row2"><button id="resetScore" class="ghost">점수만 초기화</button><button id="resetAll" class="warn">전체 초기화 (참석자 포함)</button></div>
+    </div>
+    <form class="setPage" id="set_text" hidden autocomplete="off">
+      <label>과정명</label><input id="cfgTitle" maxlength="40">
+      <label>문장 (한 줄에 하나씩 · 위에서부터 1번 문제)</label><textarea id="cfgSent" rows="10"></textarea>
+      <div class="row2"><button type="button" id="cfgDefault" class="ghost">기본값으로 되돌리기</button><button>저장</button></div>
+      <p class="msg good" id="cfgMsg"></p>
+    </form>
+    <div class="setPage" id="set_sound" hidden>
+      <label class="sw"><input type="checkbox" id="sOn"> 배경음악</label>
+      <label class="sw"><input type="checkbox" id="sFx"> 효과음 (카운트다운 · 정답 · 1등)</label>
+      <label>음량</label><input type="range" id="sVol" min="0" max="100">
+      <button id="sTest" class="ghost">효과음 들어보기</button>
+      <p class="hint">음악은 이 PC에서만 나와요. 강의장 스피커에 연결해 주세요.</p>
+    </div>
+  </div>
 </div>
 <div id="toast" class="toast"></div>
 <script type="module" src="/js/screen.js"></script>
